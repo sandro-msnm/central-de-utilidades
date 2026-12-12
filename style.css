@@ -6,15 +6,15 @@
 }
 
 body {
-    background-color: #f5f3ef; /* Creme quente (elimina o brilho branco) */
-    color: #292524;            /* Carvão quente de leitura confortável */
+    background-color: #f5f3ef;
+    color: #292524;
     display: flex;
     flex-direction: column;
     min-height: 100vh;
 }
 
 header {
-    background-color: #eae6df; /* Areia suave */
+    background-color: #eae6df;
     color: #1c1917;
     text-align: center;
     padding: 2rem 1rem;
@@ -23,7 +23,7 @@ header {
 
 header h1 {
     margin-bottom: 0.5rem;
-    color: #0f766e;            /* Verde petróleo moderno */
+    color: #0f766e;
 }
 
 header p {
@@ -31,7 +31,8 @@ header p {
 }
 
 .container {
-    max-width: 900px;
+    max-width: 1020px;
+    width: 100%;
     margin: 2rem auto;
     padding: 0 1rem;
     flex: 1;
@@ -39,23 +40,109 @@ header p {
 
 .intro {
     text-align: center;
-    margin-bottom: 2rem;
+    margin-bottom: 1.8rem;
 }
 
 .intro h2 {
-    margin-bottom: 0.5rem;
     color: #1c1917;
+    font-size: 1.3rem;
 }
 
-.intro p {
-    color: #57534e;
+.cards {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
 }
 
-.btn-principal {
-    margin-top: 1rem;
-    padding: 0.8rem 1.5rem;
-    font-size: 1rem;
-    background-color: #c2593f; /* Terracota moderno (estilo Claude) */
+@media (max-width: 768px) {
+    .cards {
+        grid-template-columns: 1fr;
+    }
+}
+
+.card {
+    background: #fcfbf9;
+    padding: 1.5rem;
+    border-radius: 10px;
+    border: 1px solid #e7e5e4;
+    box-shadow: 0 2px 6px rgba(41, 37, 36, 0.06);
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+}
+
+.card h3 {
+    color: #0f766e;
+    margin-bottom: 0.2rem;
+}
+
+.card form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+}
+
+.card form.linha-despesa {
+    flex-direction: row;
+    gap: 0.5rem;
+    align-items: flex-end;
+}
+
+.campo {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    flex: 1;
+    min-width: 0;
+}
+
+.campo label {
+    font-size: 0.85rem;
+    font-weight: bold;
+    color: #292524;
+}
+
+.campo input {
+    width: 100%;
+    padding: 0.55rem 0.7rem;
+    border: 1px solid #d6d3cd;
+    border-radius: 6px;
+    background-color: #ffffff;
+    color: #292524;
+    font-size: 0.95rem;
+}
+
+.campo input:focus {
+    outline: none;
+    border-color: #0f766e;
+}
+
+.linha-campos {
+    display: flex;
+    gap: 0.8rem;
+}
+
+.campo-valor {
+    max-width: 95px;
+}
+
+.linha-dividir {
+    display: flex;
+    gap: 0.8rem;
+    align-items: flex-end;
+}
+
+.campo-pessoas {
+    max-width: 115px;
+}
+
+.linha-dividir button {
+    flex: 1;
+}
+
+.card button {
+    padding: 0.65rem 0.9rem;
+    background-color: #0f766e;
     color: #ffffff;
     font-weight: bold;
     border: none;
@@ -64,51 +151,76 @@ header p {
     transition: background-color 0.2s;
 }
 
-.btn-principal:hover {
+.card button:hover {
+    background-color: #115e59;
+}
+
+.card button.btn-terracota {
+    background-color: #c2593f;
+    white-space: nowrap;
+}
+
+.card button.btn-terracota:hover {
     background-color: #a84830;
 }
 
-.cards {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 1.5rem;
-}
-
-.card {
-    background: #fcfbf9;       /* Marfim fosco suave */
-    padding: 1.5rem;
-    border-radius: 8px;
+.lista-box {
+    background-color: #ffffff;
     border: 1px solid #e7e5e4;
-    box-shadow: 0 2px 6px rgba(41, 37, 36, 0.06);
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
+    border-radius: 6px;
+    padding: 0.6rem 0.8rem;
+    min-height: 68px;
+    max-height: 110px;
+    overflow-y: auto;
+    font-size: 0.88rem;
 }
 
-.card h3 {
-    color: #0f766e;            /* Verde petróleo */
-    margin-bottom: 0.5rem;
-}
-
-.card p {
-    font-size: 0.95rem;
-    margin-bottom: 1.2rem;
-    color: #57534e;            /* Cinza quente sem cansaço visual */
-}
-
-.card button {
-    padding: 0.6rem 1rem;
-    background-color: #0f766e; /* Botão verde petróleo */
-    color: #ffffff;
+.lista-titulo {
+    display: block;
     font-weight: bold;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
-    transition: background-color 0.2s;
+    color: #57534e;
+    margin-bottom: 0.3rem;
 }
 
-.card button:hover {
-    background-color: #115e59;
+#lista-despesas {
+    list-style: none;
+    color: #292524;
+}
+
+#lista-despesas li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.15rem 0;
+}
+
+#lista-despesas li.vazio {
+    color: #78716c;
+    font-style: italic;
+}
+
+.btn-remover {
+    background: none !important;
+    color: #c2593f !important;
+    padding: 0 0.3rem !important;
+    font-size: 0.85rem;
+}
+
+.resultado {
+    margin-top: auto;
+    background-color: #eae6df;
+    border-radius: 6px;
+    padding: 0.85rem;
+    text-align: center;
+    font-size: 0.92rem;
+    color: #292524;
+    line-height: 1.4;
+}
+
+.resultado.erro {
+    background-color: #fee2e2;
+    color: #991b1b;
+    border: 1px solid #fecaca;
 }
 
 footer {

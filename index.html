@@ -14,35 +14,126 @@
 
     <main class="container">
         <section class="intro">
-            <h2>Escolha uma ferramenta para iniciar</h2>
-            <p>Clique no botão abaixo para abrir o menu interativo ou selecione uma calculadora diretamente.</p>
-            <button class="btn-principal" onclick="abrirMenuPrincipal()">Abrir Menu de Ferramentas</button>
+            <h2>Escolha uma ferramenta e preencha os campos</h2>
         </section>
 
         <section class="cards">
-            <div class="card">
+            <!-- A) CALCULADORA DE DESCONTOS -->
+            <article class="card">
                 <h3>Calculadora de Descontos</h3>
-                <p>Descubra quanto você economiza e o preço final de um produto.</p>
-                <button onclick="executarCalculadoraDescontos()">Calcular Desconto</button>
-            </div>
+                <form id="form-desconto" novalidate>
+                    <div class="campo">
+                        <label for="desc-preco">Preço Original (R$)</label>
+                        <input type="number" id="desc-preco" placeholder="Ex: 150,00" step="0.01" min="0">
+                    </div>
 
-            <div class="card">
+                    <div class="campo">
+                        <label for="desc-percentual">Desconto (%)</label>
+                        <input type="number" id="desc-percentual" placeholder="Ex: 15" step="0.1" min="0" max="100">
+                    </div>
+
+                    <button type="submit">Calcular Desconto</button>
+                </form>
+
+                <div class="resultado" id="res-desconto">
+                    <p><strong>Preço Final:</strong> R$ 0,00</p>
+                    <p>Economia: R$ 0,00</p>
+                </div>
+            </article>
+
+            <!-- B) CALCULADORA DE PARCELAS -->
+            <article class="card">
                 <h3>Calculadora de Parcelas</h3>
-                <p>Calcule o valor de cada parcela de uma compra sem juros.</p>
-                <button onclick="executarCalculadoraParcelas()">Calcular Parcelas</button>
-            </div>
+                <form id="form-parcelas" novalidate>
+                    <div class="campo">
+                        <label for="parc-total">Valor Total (R$)</label>
+                        <input type="number" id="parc-total" placeholder="Ex: 1.200,00" step="0.01" min="0">
+                    </div>
 
-            <div class="card">
+                    <div class="campo">
+                        <label for="parc-qtd">Número de Parcelas</label>
+                        <input type="number" id="parc-qtd" placeholder="Ex: 12" step="1" min="1">
+                    </div>
+
+                    <button type="submit">Calcular Parcelas</button>
+                </form>
+
+                <div class="resultado" id="res-parcelas">
+                    <p><strong>Valor de Cada Parcela:</strong> R$ 0,00</p>
+                    <p>(Sem juros)</p>
+                </div>
+            </article>
+
+            <!-- C) SIMULADOR DE INVESTIMENTOS -->
+            <article class="card">
                 <h3>Simulador de Investimentos</h3>
-                <p>Simule o crescimento de um investimento com aportes mensais.</p>
-                <button onclick="executarSimuladorInvestimentos()">Simular Investimento</button>
-            </div>
+                <form id="form-investimento" novalidate>
+                    <div class="linha-campos">
+                        <div class="campo">
+                            <label for="inv-inicial">Valor Inicial (R$)</label>
+                            <input type="number" id="inv-inicial" placeholder="Ex: 1.000,00" step="0.01" min="0">
+                        </div>
+                        <div class="campo">
+                            <label for="inv-aporte">Aporte Mensal (R$)</label>
+                            <input type="number" id="inv-aporte" placeholder="Ex: 200,00" step="0.01" min="0">
+                        </div>
+                    </div>
 
-            <div class="card">
+                    <div class="linha-campos">
+                        <div class="campo">
+                            <label for="inv-taxa">Taxa Mensal (%)</label>
+                            <input type="number" id="inv-taxa" placeholder="Ex: 0,8" step="0.01" min="0">
+                        </div>
+                        <div class="campo">
+                            <label for="inv-meses">Meses</label>
+                            <input type="number" id="inv-meses" placeholder="Ex: 12" step="1" min="1">
+                        </div>
+                    </div>
+
+                    <button type="submit">Simular Investimento</button>
+                </form>
+
+                <div class="resultado" id="res-investimento">
+                    <p><strong>Saldo Final:</strong> R$ 0,00</p>
+                    <p>Total Investido: R$ 0,00 | Rendimento: R$ 0,00</p>
+                </div>
+            </article>
+
+            <!-- D) DIVISOR DE DESPESAS -->
+            <article class="card">
                 <h3>Divisor de Despesas</h3>
-                <p>Some várias despesas e descubra quanto cada pessoa deve pagar.</p>
-                <button onclick="executarDivisorDespesas()">Dividir Despesas</button>
-            </div>
+                <form id="form-add-despesa" class="linha-despesa" novalidate>
+                    <div class="campo">
+                        <label for="desp-desc">Descrição</label>
+                        <input type="text" id="desp-desc" placeholder="Ex: Mercado">
+                    </div>
+                    <div class="campo campo-valor">
+                        <label for="desp-valor">Valor (R$)</label>
+                        <input type="number" id="desp-valor" placeholder="0,00" step="0.01" min="0">
+                    </div>
+                    <button type="submit" class="btn-terracota">+ Adicionar</button>
+                </form>
+
+                <div class="lista-box">
+                    <span class="lista-titulo">Lista de Despesas:</span>
+                    <ul id="lista-despesas">
+                        <li class="vazio">Nenhuma despesa adicionada.</li>
+                    </ul>
+                </div>
+
+                <div class="linha-dividir">
+                    <div class="campo campo-pessoas">
+                        <label for="desp-pessoas">Nº de Pessoas</label>
+                        <input type="number" id="desp-pessoas" value="2" step="1" min="1">
+                    </div>
+                    <button type="button" id="btn-dividir">Dividir Despesas</button>
+                </div>
+
+                <div class="resultado" id="res-despesas">
+                    <p><strong>Total Geral:</strong> R$ 0,00</p>
+                    <p><strong>Valor por Pessoa:</strong> R$ 0,00</p>
+                </div>
+            </article>
         </section>
     </main>
 
